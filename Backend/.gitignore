@@ -1,0 +1,67 @@
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio settings
+.vs/
+
+# Rider IDE
+.idea/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Entity Framework Core
+migrations/
+
+# Compiled DLLs, executables, etc.
+*.dll
+*.exe
+*.db
+*.pdb
+
+
+# Publish output
+/out
+/release/
+publish/
+*.pubxml
+*.publishproj
+
+# NuGet packages
+*.nupkg
+*.snupkg
+*.nuspec
+packages/
+*.nuget.props
+*.nuget.targets
+
+# Coverage & testing
+*.coverage
+*.coveragexml
+TestResult.xml
+TestResults/
+coverage/
+
+# OS-specific
+# Windows
+Thumbs.db
+Desktop.ini
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Docker
+docker-compose.override.yml
+
+.vercel

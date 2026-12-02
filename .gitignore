@@ -1,0 +1,36 @@
+# Environment Variables (Never commit secrets!)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+**/.vercel/
+
+# .NET / C# Backend
+bin/
+obj/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.log
+*.dll
+*.exe
+*.pdb
+
+# Node.js / Next.js Frontend
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
