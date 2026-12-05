@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Registration - Clinic System</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card wide">
+      <div class="auth-header">
+        <div class="auth-icon">🩺</div>
+        <h2>Doctor Registration</h2>
+        <p style="font-size: 14px; color: #4b5563; margin-top: 6px;">
+          Create your doctor account to manage your schedule and patient messages
+        </p>
+      </div>
+
+      <div id="registerError" class="alert alert-error hidden"></div>
+      <div id="registerSuccess" class="alert alert-success hidden"></div>
+
+      <form id="registerForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" placeholder="Ahmed" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" placeholder="Khaled" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="username">Username *</label>
+            <input type="text" id="username" placeholder="dr.ahmed" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="doctor@clinic.eg" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password * (minimum 6 characters)</label>
+          <input type="password" id="password" minlength="6" placeholder="••••••••" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="specialityId">Medical Speciality *</label>
+            <select id="specialityId" required></select>
+          </div>
+          <div class="form-group">
+            <label for="clinicId">Clinic Location *</label>
+            <select id="clinicId" required></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Profile Photo URL <span style="font-weight: normal; color: #6b7280;">(optional)</span></label>
+          <input type="url" id="image" placeholder="https://images.unsplash.com/..." />
+        </div>
+
+        <button type="submit" id="registerBtn" class="btn btn-blue" style="width: 100%; margin-top: 8px;">
+          Complete Registration
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e5e7eb;">
+        <p style="font-size: 14px; color: #4b5563; margin-bottom: 10px;">
+          Already have an account?
+          <a href="./login.html" style="color: #2563eb; font-weight: bold;">Sign In to Doctor Portal →</a>
+        </p>
+        <a href="../index.html" style="font-size: 12px; color: #6b7280;">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/doctor-register.js"></script>
+</body>
+</html>

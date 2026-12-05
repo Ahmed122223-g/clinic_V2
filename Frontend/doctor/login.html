@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Portal - Sign In</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon">👨‍⚕️</div>
+        <h2>Doctor Portal</h2>
+        <p style="font-size: 14px; color: #4b5563; margin-top: 6px;">
+          Sign in to access your appointments and patient messages
+        </p>
+      </div>
+
+      <div id="loginError" class="alert alert-error hidden"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="usernameOrEmail">Username or Email</label>
+          <input
+            type="text"
+            id="usernameOrEmail"
+            placeholder="Enter Username or Email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-blue" style="width: 100%; margin-top: 8px;">
+          Sign In
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e5e7eb;">
+        <a href="../index.html" style="font-size: 13px; color: #6b7280;">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/doctor-login.js"></script>
+</body>
+</html>

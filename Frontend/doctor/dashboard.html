@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard - Clinic System</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <main class="section">
+    <div class="container">
+
+      <!-- معلومات الطبيب -->
+      <div class="card dashboard-banner">
+        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+          <img id="docAvatar" src="../images/doctor-icon.svg" alt="Doctor" class="avatar" style="border: 3px solid #2563eb;" />
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <h1 id="docName" style="font-size: 26px;">Dr. ...</h1>
+              <span class="badge badge-blue">Verified Doctor</span>
+            </div>
+            <p id="docSpeciality" style="color: #2563eb; font-weight: bold; margin-top: 4px;"></p>
+            <p id="docClinicEmail" style="font-size: 14px; color: #4b5563; margin-top: 2px;"></p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button id="refreshBtn" class="btn btn-gray-outline">🔄 Refresh</button>
+          <button id="logoutBtn" class="btn btn-red-outline">🚪 Sign Out</button>
+        </div>
+      </div>
+
+      <!-- التبويبات -->
+      <div class="dashboard-tabs">
+        <div class="tab-buttons">
+          <button id="tabAppointmentsBtn" class="tab-btn active">
+            📅 Scheduled Appointments (<span id="appointmentsCount">0</span>)
+          </button>
+          <button id="tabMessagesBtn" class="tab-btn">
+            ✉️ Patient Messages (<span id="messagesCount">0</span>)
+          </button>
+        </div>
+
+        <div class="live-indicator">
+          <span class="dot-green"></span>
+          <span id="lastUpdatedText">Live auto-syncing...</span>
+        </div>
+      </div>
+
+      <!-- محتوى الكشوفات -->
+      <div id="appointmentsSection"></div>
+
+      <!-- محتوى الرسائل -->
+      <div id="messagesSection" class="hidden"></div>
+
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/doctor-dashboard.js"></script>
+</body>
+</html>

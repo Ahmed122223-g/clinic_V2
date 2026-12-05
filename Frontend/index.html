@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Appointment Booking System</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="navbar">
+    <div class="container">
+      <a href="./index.html" class="brand">🏥 Cairo Clinics</a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">Home</a>
+        <a href="./book.html">Book</a>
+        <a href="./search.html">Search</a>
+        <a href="./contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- قسم الترحيب -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-subtitle">HEALTHY LIVING EVERY DAY</p>
+          <h1>Your best life begins with strong health</h1>
+          <p>Discover trusted doctors and book your appointment easily online.</p>
+          <a href="./search.html" class="btn btn-outline-orange">Find Doctors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم مميزات العيادة -->
+    <section class="section">
+      <div class="container two-cols">
+        <div class="col">
+          <img src="./images/clinic.png" alt="Clinic" class="clinic-img" />
+        </div>
+        <div class="col">
+          <h2>The Benefits of Choosing Us</h2>
+          <p style="margin-top: 8px; color: #4b5563;">We respect and adhere to the following:</p>
+          <ul class="benefits-list">
+            <li><strong>Easy Online Booking:</strong> Schedule your appointment in minutes with our user-friendly platform.</li>
+            <li><strong>Support 24/7:</strong> Our team is here for you, ready to help whenever you need it.</li>
+            <li><strong>Qualified Specialists:</strong> Get care from highly experienced doctors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم خطوات الحجز -->
+    <section class="steps-banner">
+      <div class="container two-cols">
+        <div class="col">
+          <h2>Book Your Appointment in 3 Simple Steps</h2>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-icon">🔍</div>
+              <h4>Find Specialist</h4>
+              <p style="font-size: 13px;">Find the right specialist for your needs.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-icon">📅</div>
+              <h4>Flexible Date & Time</h4>
+              <p style="font-size: 13px;">Pick a time that works for you.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-icon">✅</div>
+              <h4>Confirmation</h4>
+              <p style="font-size: 13px;">Receive immediate confirmation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col" style="text-align: center;">
+          <a href="./book.html" class="btn btn-orange" style="padding: 16px 36px; font-size: 18px;">
+            Schedule Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم التواصل المباشر -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div style="text-align: center; max-width: 650px; margin: 0 auto 36px;">
+          <span style="color: #f97316; font-weight: bold; font-size: 13px;">DIRECT COMMUNICATION</span>
+          <h2 style="margin-top: 6px;">Get in Touch with Our Doctors & Clinics</h2>
+          <p style="color: #4b5563; margin-top: 8px;">
+            Reach out directly to any of our healthcare specialists. Your message will be delivered to their portal immediately.
+          </p>
+        </div>
+
+        <div class="two-cols" style="align-items: flex-start;">
+          <!-- نموذج التواصل -->
+          <div class="col card">
+            <h3 style="margin-bottom: 6px;">Contact Your Doctor</h3>
+            <p style="font-size: 13px; color: #6b7280; margin-bottom: 18px;">
+              Send a message directly to your chosen specialist.
+            </p>
+
+            <div id="contactSuccess" class="alert alert-success hidden"></div>
+            <div id="contactError" class="alert alert-error hidden"></div>
+
+            <form id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactFirstName">First Name *</label>
+                  <input type="text" id="contactFirstName" placeholder="e.g. Omar" required />
+                </div>
+                <div class="form-group">
+                  <label for="contactLastName">Last Name *</label>
+                  <input type="text" id="contactLastName" placeholder="e.g. Hassan" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactEmail">Email Address *</label>
+                <input type="email" id="contactEmail" placeholder="example@mail.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contactDoctorId">Select Doctor *</label>
+                <select id="contactDoctorId" required>
+                  <option value="">-- Choose a specialist --</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage">Message *</label>
+                <textarea id="contactMessage" rows="4" placeholder="Describe your inquiry..." required></textarea>
+              </div>
+
+              <button type="submit" id="contactSubmitBtn" class="btn btn-orange" style="width: 100%;">
+                Send Message to Doctor
+              </button>
+            </form>
+          </div>
+
+          <!-- معلومات العيادة والخريطة -->
+          <div class="col">
+            <div class="card">
+              <h3 style="margin-bottom: 14px;">📍 Main Headquarters & Branches</h3>
+              <p style="margin-bottom: 8px;">🏥 <strong>Location:</strong> Cairo, Egypt (Nasr City & Maadi branches)</p>
+              <p style="margin-bottom: 8px;">📞 <strong>Hotline:</strong> +20 2 19555</p>
+              <p style="margin-bottom: 8px;">✉️ <strong>Email:</strong> contact@clinic.eg</p>
+              <p>⏰ <strong>Hours:</strong> Open daily from 9:00 AM to 10:00 PM</p>
+            </div>
+
+            <div class="map-box">
+              <iframe
+                title="Cairo Clinic Location"
+                width="100%"
+                height="100%"
+                style="border: 0;"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=31.1857%2C30.0044%2C31.2857%2C30.0844&amp;layer=mapnik&amp;marker=30.0444%2C31.2357"
+              ></iframe>
+              <div class="map-label">📍 Cairo, Egypt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="footer">
+    <div>© 2026 Clinic Appointment Booking System. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="./index.html">Home</a>
+      <a href="./book.html">Book Appointment</a>
+      <a href="./search.html">Doctors</a>
+      <a href="./contact.html">Contact Us</a>
+    </div>
+    <p style="font-size: 12px; color: #6b7280;">support@clinic.eg | Cairo, Egypt</p>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/contact.js"></script>
+</body>
+</html>

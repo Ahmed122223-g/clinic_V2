@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Doctors - Clinic System</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="./index.html" class="brand">🏥 Cairo Clinics</a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./book.html">Book</a>
+        <a href="./search.html" class="active">Search</a>
+        <a href="./contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 style="color: #2563eb; font-size: 34px;">Here for your health.</h1>
+      <p style="color: #4b5563; margin: 8px 0 24px;">Available anytime, whenever you need us.</p>
+
+      <form id="searchForm" style="max-width: 480px;">
+        <label for="searchInput">Find a doctor by first or last name</label>
+        <div style="display: flex; gap: 8px;">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Example: Ahmed, Sara, Tarek..."
+            required
+          />
+          <button type="submit" class="btn btn-orange">Search</button>
+        </div>
+      </form>
+
+      <div id="searchError" class="alert alert-error hidden" style="max-width: 480px; margin-top: 16px;"></div>
+
+      <div id="searchResults" class="grid-2"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 Clinic Appointment Booking System. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="./index.html">Home</a>
+      <a href="./book.html">Book Appointment</a>
+      <a href="./search.html">Doctors</a>
+      <a href="./contact.html">Contact Us</a>
+    </div>
+    <p style="font-size: 12px; color: #6b7280;">support@clinic.eg | Cairo, Egypt</p>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/search.js"></script>
+</body>
+</html>
