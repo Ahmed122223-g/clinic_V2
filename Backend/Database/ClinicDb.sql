@@ -2,6 +2,10 @@
 -- Clinic Appointment Booking System - SQL Server Script
 -- ============================================================
 
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
 IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = N'ClinicDb')
 BEGIN
     CREATE DATABASE [ClinicDb];
