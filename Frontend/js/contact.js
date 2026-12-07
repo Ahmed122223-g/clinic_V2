@@ -1,7 +1,3 @@
-// ============================================================
-// جافاسكريبت نموذج التواصل مع الطبيب (Contact Form)
-// ============================================================
-
 document.addEventListener("DOMContentLoaded", function () {
   const doctorSelect = document.getElementById("contactDoctorId");
   const contactForm = document.getElementById("contactForm");
@@ -11,7 +7,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!contactForm) return;
 
-  // 1. جلب قائمة الأطباء لملء القائمة المنسدلة
   async function loadDoctors() {
     try {
       const res = await fetch(API.DOCTORS);
@@ -31,7 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   loadDoctors();
 
-  // 2. إرسال الرسالة عند الضغط على زر الإرسال
   contactForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     errorBox.classList.add("hidden");

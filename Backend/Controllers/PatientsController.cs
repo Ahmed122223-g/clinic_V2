@@ -18,12 +18,6 @@ namespace Backend.Controllers
             _dataContext = dataContext;
         }
 
-        //GET api/Patients
-        ///<summary>
-        /// Retrieves all patients.
-        ///</summary>
-        /// <response code="200">Returns the list of patients</response>
-        /// <response code="404">If the patient resources are not found</response>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -64,12 +58,6 @@ namespace Backend.Controllers
             return patients;
         }
 
-        //GET api/Patients/{id}
-        ///<summary>
-        /// Retrieves a specific patient.
-        ///</summary>
-        /// <response code="200">Returns the specific patient</response>
-        /// <response code="404">If the patient resource is not found</response>
         [HttpGet("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -113,26 +101,6 @@ namespace Backend.Controllers
             return patient;
         }
 
-        //POST api/Patients
-        ///<summary>
-        /// Creates a new patient.
-        ///</summary>
-        ///<remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "FirstName": "John",
-        ///         "LastName": "Smith",
-        ///         "Email": "john@example.com",
-        ///         "DateOfBirth": "1994-10-12"
-        ///     }
-        /// 
-        /// Optional fields:
-        /// - email (string)
-        /// - gender (string)
-        ///</remarks>
-        /// <response code="201">Returns the newly created patient</response>
-        /// <response code="400">Invalid input</response>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -196,29 +164,6 @@ namespace Backend.Controllers
             return CreatedAtAction(nameof(GetPatient), new { id = patient.Id }, patientRes);
         }
 
-        //PUT api/Patients/{id}
-        ///<summary>
-        /// Updates a specific patient.
-        ///</summary>
-        /// <remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "id": 1,
-        ///         "FirstName": "John",
-        ///         "LastName": "Smith",
-        ///         "Email": "john@example.com",
-        ///         "DateOfBirth": "1994-10-12"
-        ///     }
-        /// 
-        /// Optional fields:
-        /// - email (string)
-        /// - gender (string)
-        ///</remarks>
-        /// <response code="204">Patient updated successfully</response>
-        /// <response code="400">Invalid request: mismatched id or invalid values</response>
-        /// <response code="404">If the patient resource is not found</response>
-        //PUT api/Patients/{id}
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -282,12 +227,6 @@ namespace Backend.Controllers
             return (_dataContext.Patients?.Any(patient => patient.Id == id)).GetValueOrDefault();
         }
 
-        //DELETE api/Patients/{id}
-        ///<summary>
-        /// Deletes a specific patient.
-        ///</summary>
-        /// <response code="204">Patient deleted successfully</response>
-        /// <response code="404">If the patient resource is not found</response>
         [HttpDelete("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

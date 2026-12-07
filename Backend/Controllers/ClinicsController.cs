@@ -18,12 +18,6 @@ namespace Backend.Controllers
             _dataContext = dataContext;
         }
 
-        //GET api/Clinics
-        ///<summary>
-        /// Retrieves all clinics.
-        ///</summary>
-        /// <response code="200">Returns the list of clinics</response>
-        /// <response code="404">If the clinic resources are not found</response>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -37,12 +31,6 @@ namespace Backend.Controllers
             return await _dataContext.Clinics.ToListAsync();
         }
 
-        //GET api/Clinics/{id}
-        ///<summary>
-        /// Retrieves a specific clinic.
-        ///</summary>
-        /// <response code="200">Returns the specific clinic</response>
-        /// <response code="404">If the clinic resource is not found</response>
         [HttpGet("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -61,19 +49,6 @@ namespace Backend.Controllers
             return clinic;
         }
 
-        //POST api/Clinics
-        ///<summary>
-        /// Creates a new clinic.
-        ///</summary>
-        ///<remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "ClinicName": "Family Clinic"
-        ///     }
-        ///</remarks>
-        /// <response code="201">Returns the newly created clinic</response>
-        /// <response code="400">Invalid input</response>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -96,21 +71,6 @@ namespace Backend.Controllers
             return CreatedAtAction(nameof(GetClinic), new { id = clinic.Id }, clinic);
         }
 
-        //PUT api/Clinics/{id}
-        ///<summary>
-        /// Updates a specific clinic.
-        ///</summary>
-        /// <remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "id": 1,
-        ///         "ClinicName": "Updated Family Clinic"
-        ///     }
-        ///</remarks>
-        /// <response code="204">Clinic updated successfully</response>
-        /// <response code="400">Invalid request: mismatched id or invalid values</response>
-        /// <response code="404">If the clinic resource is not found</response>
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -148,12 +108,6 @@ namespace Backend.Controllers
             return (_dataContext.Clinics?.Any(clinic => clinic.Id == id)).GetValueOrDefault();
         }
 
-        //DELETE api/Clinics/{id}
-        ///<summary>
-        /// Deletes a specific clinic.
-        ///</summary>
-        ///<response code="204">Clinic deleted successfully</response>
-        ///<response code="404">If the clinic resource is not found</response>
         [HttpDelete("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

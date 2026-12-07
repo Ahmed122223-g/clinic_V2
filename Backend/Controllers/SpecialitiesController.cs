@@ -18,12 +18,6 @@ namespace Backend.Controllers
             _dataContext = dataContext;
         }
 
-        //GET api/Specialities
-        ///<summary>
-        /// Retrieves all specialities.
-        ///</summary>
-        /// <response code="200">Returns the list of specialities</response>
-        /// <response code="404">If the speciality resources are not found</response>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -37,12 +31,6 @@ namespace Backend.Controllers
             return await _dataContext.Specialities.ToListAsync();
         }
 
-        //GET api/Specialities/{id}
-        ///<summary>
-        /// Retrieves a specific speciality.
-        ///</summary>
-        /// <response code="200">Returns the specific speciality</response>
-        /// <response code="404">If the speciality resource is not found</response>
         [HttpGet("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -60,19 +48,6 @@ namespace Backend.Controllers
             return speciality;
         }
 
-        //POST api/Specialities
-        ///<summary>
-        /// Creates a speciality.
-        ///</summary>
-        ///<remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "Title": "Pediatrics"
-        ///     }
-        ///</remarks>
-        /// <response code="201">Returns the newly created speciality</response>
-        /// <response code="400">New speciality values are null</response>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -93,21 +68,6 @@ namespace Backend.Controllers
             return CreatedAtAction(nameof(GetSpeciality), new { id = speciality.Id }, speciality);
         }
 
-        //PUT api/Specialities/{id}
-        ///<summary>
-        /// Updates a specific speciality.
-        ///</summary>
-        /// <remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "id": 1,
-        ///         "Title": "Familiy medicine"
-        ///     }
-        ///</remarks>
-        /// <response code="204">Speciality updated successfully</response>
-        /// <response code="400">Invalid request: mismatched id or invalid values</response>
-        /// <response code="404">If the speciality resource is not found</response>
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -149,12 +109,6 @@ namespace Backend.Controllers
             return (_dataContext.Specialities?.Any(speciality => speciality.Id == id)).GetValueOrDefault();
         }
 
-        //DELETE api/Specialities/{id}
-        ///<summary>
-        /// Deletes a specific speciality.
-        ///</summary>
-        /// <response code="204">Speciality deleted successfully</response>
-        /// <response code="404">If the speciality resource is not found</response>
         [HttpDelete("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

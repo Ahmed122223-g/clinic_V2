@@ -1,7 +1,3 @@
-// ============================================================
-// جافاسكريبت صفحة تسجيل دخول الطبيب (Doctor Login)
-// ============================================================
-
 document.addEventListener("DOMContentLoaded", function () {
   const loginForm = document.getElementById("loginForm");
   const errorBox = document.getElementById("loginError");
@@ -33,7 +29,6 @@ document.addEventListener("DOMContentLoaded", function () {
         throw new Error((data && data.message) || "Invalid username or password.");
       }
 
-      // حفظ جلسة الطبيب في localStorage والانتقال للداشبورد
       localStorage.setItem("clinic_doctor_session", JSON.stringify(data));
       window.location.href = "./dashboard.html";
     } catch (err) {

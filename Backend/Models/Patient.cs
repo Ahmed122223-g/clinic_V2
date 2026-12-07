@@ -12,7 +12,6 @@ namespace Backend.Models
         [Required(ErrorMessage = "Date of Birth is required")]
         public DateTime DateOfBirth { get; set; }
         public string? Gender { get; set; }
-        /* public Gender? Gender { get; set; } */
         public ICollection<Appointment>? Appointments { get; set; }
     }
 }

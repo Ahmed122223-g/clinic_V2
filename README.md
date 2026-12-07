@@ -190,7 +190,3 @@ python -m http.server 5500 --bind 127.0.0.1
 | **Dr. Tarek El-Menyawi** | `tarek.menyawi` | `tarek@clinic.eg` | `Doctor@123` |
 
 ---
-
-<div align="center">
-  <sub>Built with clean architecture principles for reliability, clarity, and ease of maintenance.</sub>
-</div>

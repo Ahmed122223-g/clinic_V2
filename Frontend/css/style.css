@@ -1,7 +1,3 @@
-/* ============================================================
-   التنسيقات العامة للمشروع (Plain CSS)
-   ============================================================ */
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -29,7 +25,6 @@ a {
   padding: 0 20px;
 }
 
-/* ── شريط التنقل العلوي (Navbar) ── */
 .navbar {
   background-color: #0f172a;
   color: #ffffff;
@@ -71,12 +66,10 @@ a {
   text-decoration: underline;
 }
 
-/* ── المحتوى الرئيسي ── */
 main {
   flex: 1;
 }
 
-/* ── قسم الترحيب (Hero / Welcome) ── */
 .hero {
   background-color: #0f172a;
   color: #ffffff;
@@ -105,7 +98,6 @@ main {
   margin-bottom: 24px;
 }
 
-/* ── الأزرار ── */
 .btn {
   display: inline-block;
   padding: 12px 24px;
@@ -181,7 +173,6 @@ main {
   cursor: not-allowed;
 }
 
-/* ── قسم لماذا تختارنا (Choose Us) ── */
 .section {
   padding: 50px 20px;
 }
@@ -217,7 +208,6 @@ main {
   color: #374151;
 }
 
-/* ── قسم احجز الآن (3 Steps) ── */
 .steps-banner {
   background-color: #16a34a;
   color: #ffffff;
@@ -243,7 +233,6 @@ main {
   margin-bottom: 8px;
 }
 
-/* ── الكروت والنماذج (Cards & Forms) ── */
 .card {
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
@@ -308,7 +297,6 @@ textarea:focus {
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
 
-/* ── رسائل التنبيه ── */
 .alert {
   padding: 12px 16px;
   border-radius: 8px;
@@ -332,7 +320,6 @@ textarea:focus {
   display: none !important;
 }
 
-/* ── كروت نتائج البحث والمواعيد ── */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -383,7 +370,6 @@ textarea:focus {
   color: #374151;
 }
 
-/* ── الخريطة ── */
 .map-box {
   width: 100%;
   height: 300px;
@@ -406,7 +392,6 @@ textarea:focus {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-/* ── صفحات الطبيب المستقلة (بدون Nav) ── */
 .auth-wrapper {
   min-height: 100vh;
   display: flex;
@@ -446,7 +431,6 @@ textarea:focus {
   margin-bottom: 12px;
 }
 
-/* ── الداشبورد ── */
 .dashboard-banner {
   display: flex;
   justify-content: space-between;
@@ -504,7 +488,6 @@ textarea:focus {
   display: inline-block;
 }
 
-/* ── الفوتر (Footer) ── */
 .footer {
   background-color: #ffffff;
   border-top: 1px solid #e5e7eb;

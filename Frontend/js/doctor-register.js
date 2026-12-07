@@ -1,7 +1,3 @@
-// ============================================================
-// جافاسكريبت صفحة إنشاء حساب طبيب جديد (Doctor Register)
-// ============================================================
-
 document.addEventListener("DOMContentLoaded", function () {
   const registerForm = document.getElementById("registerForm");
   const specialitySelect = document.getElementById("specialityId");
@@ -10,7 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const successBox = document.getElementById("registerSuccess");
   const submitBtn = document.getElementById("registerBtn");
 
-  // 1. جلب التخصصات والعيادات لملء القوائم
   async function loadOptions() {
     try {
       const specRes = await fetch(API.SPECIALITIES);
@@ -41,7 +36,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   loadOptions();
 
-  // 2. إرسال بيانات إنشاء الحساب
   registerForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     errorBox.classList.add("hidden");

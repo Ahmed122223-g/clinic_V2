@@ -1,7 +1,3 @@
-// ============================================================
-// جافاسكريبت صفحة حجز موعد جديد (Book Appointment)
-// ============================================================
-
 document.addEventListener("DOMContentLoaded", function () {
   const doctorSelect = document.getElementById("doctorId");
   const categorySelect = document.getElementById("categoryId");
@@ -10,13 +6,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const summaryBox = document.getElementById("bookSummary");
   const submitBtn = document.getElementById("bookSubmitBtn");
 
-  // ضبط التاريخ الافتراضي ليكون اليوم
   const startTimeInput = document.getElementById("startTime");
   const now = new Date();
   now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
   startTimeInput.value = now.toISOString().slice(0, 16);
 
-  // 1. جلب الأطباء والفئات من الباك إند
   async function loadFormData() {
     try {
       const docRes = await fetch(API.DOCTORS);
@@ -49,7 +43,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   loadFormData();
 
-  // 2. إرسال الحجز
   bookForm.addEventListener("submit", async function (e) {
     e.preventDefault();
     errorBox.classList.add("hidden");
@@ -74,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
     submitBtn.textContent = "Booking...";
 
     try {
-      // أ) البحث عن المريض أو إنشاؤه لو غير موجود
+
       const patientsRes = await fetch(API.PATIENTS);
       if (!patientsRes.ok) throw new Error("Failed to fetch patients.");
       const patients = await patientsRes.json();
@@ -110,12 +103,10 @@ document.addEventListener("DOMContentLoaded", function () {
         patient = await createPatientRes.json();
       }
 
-      // ب) جلب بيانات الطبيب المختار لمعرفة رقم العيادة
       const doctorRes = await fetch(API.DOCTORS + "/" + doctorId);
       if (!doctorRes.ok) throw new Error("Failed to fetch selected doctor.");
       const doctor = await doctorRes.json();
 
-      // ج) إنشاء الموعد
       const appRes = await fetch(API.APPOINTMENTS, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -135,7 +126,6 @@ document.addEventListener("DOMContentLoaded", function () {
         throw new Error((errData && errData.title) || "Failed to create appointment.");
       }
 
-      // د) عرض ملخص تأكيد الحجز
       summaryBox.innerHTML =
         "<strong>Appointment Confirmed!</strong><br>" +
         "Patient: " + patient.firstName + " " + patient.lastName + "<br>" +

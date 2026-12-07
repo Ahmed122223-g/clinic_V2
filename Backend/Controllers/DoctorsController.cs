@@ -18,12 +18,6 @@ namespace Backend.Controllers
             _dataContext = dataContext;
         }
 
-        //GET api/Doctors
-        ///<summary>
-        /// Retrieves all doctors.
-        ///</summary>
-        /// <response code="200">Returns the list of doctors</response>
-        /// <response code="404">If the doctor resources are not found</response>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -67,12 +61,6 @@ namespace Backend.Controllers
             return doctors;
         }
 
-        //GET api/Doctors/{id}
-        ///<summary>
-        /// Retrieves a specific doctor.
-        ///</summary>
-        /// <response code="200">Returns the specific doctor</response>
-        /// <response code="404">If the doctor resource is not found</response>
         [HttpGet("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -119,24 +107,6 @@ namespace Backend.Controllers
             return doctor;
         }
 
-        //POST api/Doctors
-        ///<summary>
-        /// Creates a new doctor.
-        ///</summary>
-        ///<remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "FirstName": "Miranda",
-        ///         "LastName": "Bailey",
-        ///         "SpecialityId": 4,
-        ///         "ClinicId": 1
-        ///     }
-        /// Optional fields:
-        /// - image: (string)
-        ///</remarks>
-        /// <response code="201">Returns the newly created doctor</response>
-        /// <response code="400">Invalid input</response>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -185,26 +155,6 @@ namespace Backend.Controllers
             });
         }
 
-        //PUT api/Doctors/{id}
-        ///<summary>
-        /// Updates a specific doctor.
-        ///</summary>
-        /// <remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "id": 1,
-        ///         "FirstName": "Miranda",
-        ///         "LastName": "Bailey",
-        ///         "SpecialityId": 2,
-        ///         "ClinicId": 2   
-        ///     }
-        /// Optional fields:
-        /// - image: (string)
-        ///</remarks>
-        /// <response code="204">Doctor updated successfully</response>
-        /// <response code="400">Invalid request: mismatched id or invalid values</response>
-        /// <response code="404">If the doctor resource is not found</response>
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -251,12 +201,6 @@ namespace Backend.Controllers
             return (_dataContext.Doctors?.Any(doctor => doctor.Id == id)).GetValueOrDefault();
         }
 
-        //DELETE api/Doctors/{id}
-        ///<summary>
-        /// Deletes a specific doctor.
-        ///</summary>
-        /// <response code="204">Doctor deleted successfully</response>
-        /// <response code="404">If the doctor resource is not found</response>
         [HttpDelete("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -283,14 +227,6 @@ namespace Backend.Controllers
             return NoContent();
         }
 
-
-        //GET api/Doctors/search/{value}
-        ///<summary>
-        /// Searches for a doctor by First or Last Name.
-        ///</summary>
-        /// <response code="200">Returns matching doctors</response>
-        /// <response code="400">If the search value is empty or null</response>
-        /// <response code="404">If no doctors match</response>
         [HttpGet("search/{value}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

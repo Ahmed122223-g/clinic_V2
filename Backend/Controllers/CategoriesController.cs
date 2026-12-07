@@ -18,12 +18,6 @@ namespace Backend.Controllers
             _dataContext = dataContext;
         }
 
-        //GET api/Categories
-        ///<summary>
-        /// Retrieves all categories.
-        ///</summary>
-        /// <response code="200">Returns the list of categories</response>
-        /// <response code="404">If the category resources are not found</response>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -36,12 +30,6 @@ namespace Backend.Controllers
             return await _dataContext.Categories.ToListAsync();
         }
 
-        //GET api/Categories/{id}
-        ///<summary>
-        /// Retrieves a specific category.
-        ///</summary>
-        /// <response code="200">Returns the specific category</response>
-        /// <response code="404">If the category resource is not found</response>
         [HttpGet("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -59,19 +47,6 @@ namespace Backend.Controllers
             return category;
         }
 
-        //POST api/Categories
-        ///<summary>
-        /// Creates a new category.
-        ///</summary>
-        ///<remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "CategoryName": "Annual Check"
-        ///     }
-        ///</remarks>
-        ///<response code="201"> Returns the newly created category</response>
-        ///<response code="400"> If the category is null or already exists</response>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -95,21 +70,6 @@ namespace Backend.Controllers
             return CreatedAtAction(nameof(GetCategory), new { id = category.Id }, category);
         }
 
-        //PUT api/Categories/{id}
-        ///<summary>
-        /// Updates a specific category.
-        ///</summary>
-        /// <remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "id": 1,
-        ///         "CategoryName": "Updated Annual Check"
-        ///     }
-        ///</remarks>
-        ///<response code="204">Category updated successfully</response>
-        ///<response code="400">Invalid request: mismatched id or invalid values</response>
-        ///<response code="404">If the category resource is not found</response>
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -148,12 +108,6 @@ namespace Backend.Controllers
             return (_dataContext.Categories?.Any(category => category.Id == id)).GetValueOrDefault();
         }
 
-        //DELETE api/Categories/{id}
-        ///<summary>
-        /// Deletes a specific ctegory.
-        ///</summary>
-        /// <response code="204">Category deleted successfully</response>
-        /// <response code="404">If the category resource is not found</response>
         [HttpDelete("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

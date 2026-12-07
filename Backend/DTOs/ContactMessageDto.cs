@@ -34,4 +34,3 @@ namespace Backend.DTOs
         public DateTime CreatedAt { get; set; }
     }
 }
-

@@ -18,7 +18,6 @@ namespace Backend.Controllers
             _context = context;
         }
 
-        // POST: api/ContactMessages
         [HttpPost]
         public async Task<ActionResult<ContactMessageDto>> SendMessage([FromBody] ContactMessageCreateDto dto)
         {
@@ -61,7 +60,6 @@ namespace Backend.Controllers
             return CreatedAtAction(nameof(GetMessage), new { id = message.Id }, resultDto);
         }
 
-        // GET: api/ContactMessages/{id}
         [HttpGet("{id:int}")]
         public async Task<ActionResult<ContactMessageDto>> GetMessage(int id)
         {
@@ -87,7 +85,6 @@ namespace Backend.Controllers
             };
         }
 
-        // GET: api/ContactMessages/doctor/{doctorId}
         [HttpGet("doctor/{doctorId:int}")]
         public async Task<ActionResult<IEnumerable<ContactMessageDto>>> GetDoctorMessages(int doctorId)
         {
@@ -111,7 +108,6 @@ namespace Backend.Controllers
             return Ok(messages);
         }
 
-        // DELETE: api/ContactMessages/{id}
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteMessage(int id)
         {
@@ -128,4 +124,3 @@ namespace Backend.Controllers
         }
     }
 }
-

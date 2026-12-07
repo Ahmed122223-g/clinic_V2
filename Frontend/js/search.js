@@ -1,7 +1,3 @@
-// ============================================================
-// جافاسكريبت صفحة البحث عن الأطباء (Search Doctors)
-// ============================================================
-
 document.addEventListener("DOMContentLoaded", function () {
   const searchForm = document.getElementById("searchForm");
   const searchInput = document.getElementById("searchInput");
@@ -32,7 +28,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      // عرض كل طبيب في كارت
       doctors.forEach(function (doctor) {
         const card = document.createElement("div");
         card.className = "doctor-card";

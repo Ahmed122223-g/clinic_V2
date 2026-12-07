@@ -1,9 +1,5 @@
-// ============================================================
-// جافاسكريبت لوحة تحكم الطبيب (Doctor Dashboard)
-// ============================================================
-
 document.addEventListener("DOMContentLoaded", function () {
-  // 1. التحقق من تسجيل الدخول
+
   const sessionStr = localStorage.getItem("clinic_doctor_session");
   if (!sessionStr) {
     window.location.href = "./login.html";
@@ -19,7 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  // 2. عرض بيانات الطبيب في أعلى الصفحة
   const docAvatar = document.getElementById("docAvatar");
   docAvatar.src = doctor.image || "../images/doctor-icon.svg";
   docAvatar.onerror = function () {
@@ -31,7 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("docClinicEmail").textContent =
     "🏥 " + doctor.clinicName + " | ✉️ " + doctor.email;
 
-  // العناصر الخاصة بالتبويبات
   const tabAppointmentsBtn = document.getElementById("tabAppointmentsBtn");
   const tabMessagesBtn = document.getElementById("tabMessagesBtn");
   const appointmentsSection = document.getElementById("appointmentsSection");
@@ -40,7 +34,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const messagesCount = document.getElementById("messagesCount");
   const lastUpdatedText = document.getElementById("lastUpdatedText");
 
-  // 3. التبديل بين تبويب الكشوفات وتبويب الرسائل
   tabAppointmentsBtn.addEventListener("click", function () {
     tabAppointmentsBtn.classList.add("active");
     tabMessagesBtn.classList.remove("active");
@@ -55,7 +48,6 @@ document.addEventListener("DOMContentLoaded", function () {
     appointmentsSection.classList.add("hidden");
   });
 
-  // 4. زر التحديث اليدوي وزر تسجيل الخروج
   document.getElementById("refreshBtn").addEventListener("click", function () {
     loadDoctorData();
   });
@@ -65,17 +57,15 @@ document.addEventListener("DOMContentLoaded", function () {
     window.location.href = "./login.html";
   });
 
-  // 5. دالة جلب الكشوفات والرسائل من السيرفر
   async function loadDoctorData() {
     try {
-      // جلب الكشوفات
+
       const appRes = await fetch(API.APPOINTMENTS + "/doctor/" + doctor.id, { cache: "no-store" });
       if (appRes.ok) {
         const appointments = await appRes.json();
         renderAppointments(appointments || []);
       }
 
-      // جلب الرسائل
       const msgRes = await fetch(API.CONTACT_MESSAGES + "/doctor/" + doctor.id, { cache: "no-store" });
       if (msgRes.ok) {
         const messages = await msgRes.json();
@@ -88,7 +78,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // 6. رسم كروت الكشوفات
   function renderAppointments(list) {
     appointmentsCount.textContent = list.length;
 
@@ -127,7 +116,6 @@ document.addEventListener("DOMContentLoaded", function () {
     appointmentsSection.innerHTML = html;
   }
 
-  // 7. رسم كروت الرسائل
   function renderMessages(list) {
     messagesCount.textContent = list.length;
 
@@ -163,7 +151,6 @@ document.addEventListener("DOMContentLoaded", function () {
     messagesSection.innerHTML = html;
   }
 
-  // التحميل الأول ثم التحديث التلقائي كل 5 ثوانٍ
   loadDoctorData();
   setInterval(loadDoctorData, 5000);
 });

@@ -18,12 +18,6 @@ namespace Backend.Controllers
             _dataContext = dataContext;
         }
 
-        //GET api/Appointments
-        /// <summary>
-        /// Retrieves all appointments.
-        /// </summary>
-        /// <response code="200">Returns the list of appointments</response>
-        /// <response code="404">If the appointment resources are not found</response>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -57,12 +51,6 @@ namespace Backend.Controllers
             return appointments;
         }
 
-        //GET api/Appointments/{id}
-        ///<summary>
-        /// Retrieves a specific appointment.
-        ///</summary>
-        /// <response code="200">Returns the specific appointment</response>
-        /// <response code="404">If the appointment resource is not found</response>
         [HttpGet("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -100,10 +88,6 @@ namespace Backend.Controllers
             return appointment;
         }
 
-        //GET api/Appointments/doctor/{doctorId}
-        ///<summary>
-        /// Retrieves all appointments for a specific doctor.
-        ///</summary>
         [HttpGet("doctor/{doctorId:int}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<IEnumerable<AppointmentDto>>> GetDoctorAppointments(int doctorId)
@@ -141,25 +125,6 @@ namespace Backend.Controllers
             return Ok(appointments);
         }
 
-        //POST api/Appointments
-        ///<summary>
-        /// Creates a new appointment.
-        ///</summary>
-        ///<remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "Title": "Doctor's appointment",
-        ///         "PatientId": 1,
-        ///         "ClinicId": 1,
-        ///         "CategoryId": 1,
-        ///         "DoctorId": 1,
-        ///         "StartTime": "2026-09-12T11:30:00.000Z",
-        ///         "DurationMinutes": 30
-        ///     }
-        ///</remarks>
-        /// <response code="201">Returns the newly created appointment</response>
-        /// <response code="400">Invalid request: invalid model state, past date, overlaps, or missing foreign key</response>
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -261,27 +226,6 @@ namespace Backend.Controllers
             return CreatedAtAction(nameof(GetAppointment), new { id = appointment.Id }, appointmentRes);
         }
 
-        //PUT api/Appointments/{id}
-        ///<summary>
-        /// Updates a specific appointment.
-        ///</summary>
-        /// <remarks>
-        /// Sample request:
-        ///
-        ///     {
-        ///         "id": 1,
-        ///         "Title": "Doctor's appointment",
-        ///         "PatientId": 1,
-        ///         "ClinicId": 1,
-        ///         "CategoryId": 1,
-        ///         "DoctorId": 1,
-        ///         "StartTime": "2026-09-12T11:30:00.000Z",
-        ///         "DurationMinutes": 30
-        ///     }
-        ///</remarks>
-        /// <response code="204">Appointment updated successfully</response>
-        /// <response code="400">Invalid request: mismatched id or invalid values</response>
-        /// <response code="404">If the appointment resource is not found</response>
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -354,12 +298,6 @@ namespace Backend.Controllers
             return (_dataContext.Appointments?.Any(appointment => appointment.Id == id)).GetValueOrDefault();
         }
 
-        //DELETE api/Appointments/{id}
-        ///<summary>
-        /// Deletes a specific appointment.
-        ///</summary>
-        /// <response code="204">Appointment deleted successfully</response>
-        /// <response code="404">If the appointment resource is not found</response>
         [HttpDelete("{id:int}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
